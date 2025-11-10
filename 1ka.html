@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Mis Report Form-1</title>
+
+  <!-- Bangla font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Base ====== */
+    :root{ --ink:#111; }
+    *{ box-sizing:border-box; margin:0; padding:0 }
+    html,body{ max-width:100%; overflow-x:hidden; background:#fff; color:var(--ink);
+      font-family:"Noto Serif Bengali","SolaimanLipi",system-ui,Segoe UI,Roboto,Arial,sans-serif;
+    }
+
+    /* ====== PAGE 1: Header ====== */
+    .page{ max-width:850px; margin:40px auto 30px; padding:0 16px; }
+    .gov-title{ text-align:center; line-height:1.1; margin:0; font-weight:400;
+      font-size:clamp(20px,4vw,30px); }
+    .office-title{ text-align:center; margin:4px 0 6px; font-weight:400;
+      font-size:clamp(18px,3.2vw,26px); }
+    .report-title{ text-align:center; margin:6px 0 2px; font-weight:400;
+      font-size:clamp(22px,5vw,36px); }
+    .area-line,.info{ text-align:center; line-height:1.3; font-weight:400; }
+    .area-line{ font-size:clamp(16px,2.6vw,20px); margin:6px 0 2px; }
+    .info{ font-size:clamp(16px,2.6vw,20px); margin:0 0 6px; }
+
+    .month-wrap{ display:flex; justify-content:center; margin:6px 0 8px; }
+    .month-box{
+      position:relative; display:flex; align-items:center; justify-content:center;
+      border:2px solid var(--ink); border-radius:10px; padding:4px 18px;
+      width:180px; height:36px; font-size:clamp(14px,2.4vw,18px); font-weight:400;
+      background:linear-gradient(135deg,#d4f1f9 0%,#ffe9ec 100%);
+    }
+    .month-input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+    .month-box::after{ content:"📅"; position:absolute; right:10px; font-size:1em; pointer-events:none; }
+
+    .divider{ width:100%; height:1px; background:#000; margin:6px 0 10px; }
+
+    /* ====== PAGE 1: Table 1 + CAR + RH ====== */
+    .main-container{ width:100%; max-width:1200px; margin:0 auto 26px; background:#f3f3f3;
+      padding:15px; box-shadow:0 0 10px rgba(0,0,0,.08); }
+    .top-mini-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .table-title{ font-size:15px; font-weight:700; margin:2px 0 8px; text-align:left; }
+    .mini-right{ text-align:right; line-height:1.2; font-size:14px; }
+    .mini-right small{ display:block; }
+
+    /* ✅ table wrapper border black */
+    .table-wrapper{ overflow-x:auto; margin-bottom:18px; border:1px solid #000; border-radius:4px; }
+
+    /* ✅ all table cell borders black */
+    .data-table{ width:100%; min-width:1550px; border-collapse:collapse; font-size:12px;
+      text-align:center; table-layout:fixed; background:#fff; }
+    .data-table th,.data-table td{ border:1px solid #000; padding:1px 1px; vertical-align:middle; white-space:nowrap; }
+    .data-table tbody td{ background:#fff; padding:5px 2px; }
+    .data-table thead th{ background:#e6e6e6; font-weight:700; vertical-align:middle; text-align:center; }
+    .gray-bg{ background:#e0e0e0!important; }
+
+    .data-table th:first-child,.data-table td:first-child{
+      text-align:left; font-weight:bold; padding-left:6px; white-space:normal; min-width:70px; max-width:120px;
+    }
+    .data-table th:first-child{ background:#e6e6e6; }
+    .data-table td.merged-col{ background:#e6e6e6; text-align:left; padding-left:6px; font-weight:bold; }
+
+    /* ⛔ input borders unchanged */
+    .data-table input[type="number"]{
+      width:calc(100% - 4px); padding:8px 1px; height:40px; border:1px solid #ddd;
+      text-align:center; font-size:15px; box-sizing:border-box; -moz-appearance:textfield; background:#fff;
+    }
+    .data-table input[type="number"]::-webkit-outer-spin-button,
+    .data-table input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+
+    .data-table th{ position:relative; vertical-align:middle; padding-bottom:5px; }
+    .rotated-text-container{ position:static; transform:none; display:flex; justify-content:center; align-items:center; height:auto; pointer-events:none; }
+    .rotated-text{ writing-mode:horizontal-tb; transform:none; white-space:nowrap; text-align:center; }
+    .data-table thead tr:nth-child(3){ height:48px; }
+
+    td.blocked,td.blocked input[type="number"]{ background:#e6e6e6!important; color:#555; }
+    td.blocked input[type="number"]{ pointer-events:none; }
+
+    .data-table td.side-vertical{ position:relative; width:50px; min-width:50px; max-width:50px; padding:0; overflow:hidden; }
+    .data-table td.side-vertical .v-wrap{
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-90deg);
+      transform-origin:center; text-align:center; line-height:1.05; white-space:pre-line; pointer-events:none; font-weight:bold;
+    }
+
+    .data-table th,
+    .data-table td.merged-col,
+    .data-table td.label-cell,
+    .data-table td.side-vertical .v-wrap { font-size:14px; font-weight:600; }
+    .data-table thead th { font-size:14px; }
+
+    .data-table col.col-side{   width:58px;  }
+    .data-table col.col-label{  width:110px; }
+    .data-table col.col-data{   width:auto;  }
+    .data-table col.col-totalN{ width:80px;  }
+    .data-table col.col-totalPP{width:80px;  }
+    .data-table col.col-grand{  width:80px;  }
+
+    .data-table td.label-cell{
+      white-space:normal; line-height:1.25; text-align:left; padding-left:6px; background:#e6e6e6;
+    }
+
+    /* CAR — ✅ borders black */
+    .stats-section{ margin-top:22px; background:#fff; padding:5px; border:1px solid #000; border-radius:4px; }
+    .stats-section .tbl4{
+      display:grid; grid-template-columns:1fr 70px 1fr 70px; border:1px solid #000; width:100%; background:#fff; margin:0 auto;
+    }
+    .stats-section .cell{ padding:4px 6px; border-right:1px solid #000; border-bottom:1px solid #000; word-break:break-word; background:#fff;}
+    .stats-section .cell:nth-child(4n){ border-right:0; }
+    .stats-section .cell.row2{ border-bottom:0; }
+    .stats-section .numcell{ display:flex; align-items:center; justify-content:center; padding:2px; background:#fff; }
+    .stats-section input.numInput{ width:50px; height:64px; text-align:center; font-weight:700; font-size:15px; border:1px solid #c0c0c0; border-radius:5px; background:#fff; }
+    .stats-section .car{ margin-top:26px; display:grid; grid-template-columns:100px 1fr auto auto; align-items:center; column-gap:8px; width:100%; background:#fff; }
+    .stats-section .carLabel{ font-weight:700; font-size:14px; background:#fff; }
+    .stats-section .fraction{ width:100%; background:#fff; }
+    .stats-section .fraction .top,.stats-section .fraction .bottom{ display:flex; justify-content:space-between; align-items:center; padding:6px 0; gap:6px; background:#fff; }
+    .stats-section .fraction .bottom{ border-top:1px solid #000; margin-top:1px; padding-top:4px; }
+    .stats-section .ops{ font-weight:700; white-space:nowrap; padding:0 2px; background:#fff; }
+    .stats-section .result{ display:flex; align-items:center; gap:6px; white-space:nowrap; font-weight:700; background:#fff; }
+
+    /* RH (scoped) — ✅ borders black */
+    .rh{ background:#fff; border:1px solid #000; max-width:1200px; margin:18px 0 0 0 }
+    .rh .title{ margin:0; padding:5px 12px; font-weight:700; border-bottom:1px solid #000; font-size:15px }
+    .rh .scroll{ overflow:auto }
+    .rh table{ width:100%; border-collapse:collapse; table-layout:fixed; background:#fff }
+    .rh colgroup col:nth-child(1){ width:10% }
+    .rh colgroup col:nth-child(2){ width:10% }
+    .rh colgroup col:nth-child(3){ width:36% }
+    .rh colgroup col:nth-child(4){ width:12% }
+    .rh colgroup col:nth-child(5){ width:12% }
+    .rh th,.rh td{ border:1px solid #000; padding:3px 5px; font-size:14px; vertical-align:middle }
+    .rh thead th{ text-align:left; font-weight:700 }
+    .rh td.cat, .rh td.subcat{
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      text-align:center; vertical-align:middle; font-weight:700;
+      line-height:1.1; white-space:nowrap; padding:4px; background:#fff;
+    }
+    .rh .num-in{
+      width:100%; box-sizing:border-box; padding:0;
+      border:1px solid #bbb; border-radius:6px;
+      font:inherit; font-size:15px; line-height:1.4; min-height:46px;
+      text-align:center; vertical-align:middle; background:#fff;
+    }
+    .rh .num-in[readonly]{ background:rgba(0,0,0,.06); pointer-events:none; border-color:#bbb }
+    .rh .blocked{ background:rgba(0,0,0,.06) }
+    .rh .center{ text-align:center }
+
+    /* ====== PAGE 2: Section styles (খ–চ) ====== */
+    .normal-header{ width:100%; max-width:850px; margin:0 auto 6px; text-align:right; line-height:1.3; font-weight:700; font-size:15px; color:#222; padding-top:6px; padding-right:10px; }
+    .sec-h{ width:100%; max-width:850px; margin:0 auto 0; background:#fff; border:1px solid #000; border-bottom:none; border-radius:3px 3px 0 0; padding:3px 6px; font-weight:700; font-size:16px; line-height:1.2; text-align:left; }
+    .wrap-scroll,.wrap-fit,.wrap-fit-wide,.wrap-scroll-wide{
+      max-width:850px; margin:0 auto 12px; border:1px solid #000; border-top:none; border-radius:0 0 4px 4px; background:#fff;
+    }
+    .wrap-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .wrap-fit,.wrap-fit-wide{ overflow-x:hidden; touch-action:pan-y; overscroll-behavior-x:none; }
+    .wrap-scroll-wide{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+    /* ✅ every table cell on page-2 -> black */
+    table{ border-collapse:collapse; background:#fff; width:100% }
+    th,td{ border:1px solid #000; padding:12px 8px; font-size:15px; text-align:center; vertical-align:middle; word-wrap:break-word; }
+    th{ font-weight:700; background:#fff }
+    td.tl, th.tl{ text-align:left }
+
+    /* ⛔ inputs unchanged (stay gray) */
+    input[type="number"]{
+      width:100%; padding:10px 0; border:1px solid #aaa; border-radius:4px; text-align:center; font-size:15px; background:#fff; -moz-appearance:textfield;
+    }
+    input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0 }
+    input[type="number"]:focus{ border-color:#ff9933; outline:none; background:#fffef3 }
+    input[readonly]{ background:#f7f7f7; cursor:not-allowed; font-weight:700 }
+
+    .vside{ writing-mode:vertical-rl; transform:rotate(180deg); font-weight:700; letter-spacing:.5px; text-align:center; }
+    .blocked{ background:#eaf6ff; color:#333; font-weight:600; user-select:none }
+    .service-left td.tl{ text-align:left !important; padding-left:8px !important; }
+    .head-left th { text-align:left !important; padding-left:10px; }
+
+    /* mini tables — ✅ black borders */
+    .mini { width:100%; border-collapse:collapse; border:1px solid #000; margin-bottom:8px; }
+    .mini col.left-col { width: 30%; } .mini col.input-col { width: 20%; }
+    .mini col.right-col { width: 30%; } .mini col.input-right { width: 20%; }
+    .mini td { text-align:left; vertical-align:middle; padding:10px 8px; border:1px solid #000; }
+    .wrap-fit .chunk { margin-bottom:8px; border:1px solid #000 }
+
+    :root{
+      --inv-rowH: 52px;     /* চ: রো হাইট */
+      --inv-inpH: 34px;     /* চ: ইনপুট হাইট */
+      --inv-colW: 72px;     /* চ: সরু ইনপুট কলাম */
+      --inv-lblW: 90px;     /* চ: ইস্যু/ভাউচার লেবেল */
+    }
+    .inv{ table-layout:fixed; }
+    .inv thead th{ white-space:normal; word-break:break-word; font-size:13px; padding:6px 4px; }
+    .inv tbody tr.input-row > td{
+      padding-top: calc((var(--inv-rowH) - var(--inv-inpH))/2);
+      padding-bottom: calc((var(--inv-rowH) - var(--inv-inpH))/2);
+    }
+    .inv input[type=number]{ height:var(--inv-inpH); padding:6px 6px; font-size:15px; }
+    .inv .adj-plus::after{ content:"+"; font-weight:700; font-size:15px; }
+    .inv .adj-minus::after{ content:"–"; font-weight:700; font-size:15px; }
+
+    /* Mobile tweak */
+    @media (max-width:480px){
+      .normal-header{font-size:14px; margin-left:10px; margin-right:10px;}
+      .sec-h{font-size:15px;padding:5px 8px}
+      .wrap-scroll, .wrap-fit, .wrap-fit-wide, .wrap-scroll-wide { margin-left:10px; margin-right:10px; }
+      th,td{padding:10px 6px;font-size:13px}
+    }
+
+    /* জমা দিন বাটন — স্ক্রলের বাইরে নিচে ডান পাশে স্থির */
+    .fixed-submit-wrap{
+      position: sticky;     /* fixed না দিয়ে sticky দিলে মোবাইলেও সুন্দরভাবে কাজ করে */
+      bottom: 0;
+      width: 100%;
+      background: #fff;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 30px 20px 0; /* নিচে–ডানে স্পেস */
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+    }
+
+    .btn-teal{
+      background: #0b7a78;   /* গাঢ় টিয়া */
+      color: #fff;
+      border: 1px solid #065e5c;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+      transition: transform .06s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .btn-teal:hover{ background:#096a68; }
+    .btn-teal:active{ transform:translateY(1px); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+
+    @media (max-width:480px){
+      .fixed-submit-wrap{
+        padding-right: 18px; /* ছোট স্ক্রিনেও বর্ডার ঘেঁষা হবে না */
+      }
+    }
+  </style>
+  <script>
+  // 👉 একবারই URL সেট হবে, নিচের সব কোড এইটা ব্যবহার করবে
+  window.WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwx69hEGzQ0E0OFMOKcopuKlU_Dpr2GHx6LevkGURbG02wV2DauUcUA3QDATeWFBuCgOA/exec";
+</script>
+</head>
+<!-- ⬇️⬇️⬇️ এখানে থেকে Part–2 পেস্ট করবেন:  <body> ...  -->
+<body>
+  <!-- ======= PAGE 1 ======= -->
+  <main class="page">
+    <h1 class="gov-title">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h1>
+    <h2 class="office-title">উপজেলা পরিবার পরিকল্পনা অফিস</h2>
+
+    <div class="area-line">
+      ইউনিয়নঃ শিবালয় &nbsp;&nbsp; উপজেলা: শিবালয় &nbsp;&nbsp; জেলা: মানিকগঞ্জ
+    </div>
+
+   <!-- ========================== -->
+<!--   নাম (FWA) Auto Update   -->
+<section class="info">
+  নাম (FWA): <span id="fwaName">নাজনীন আক্তার মিতু</span> &nbsp;&nbsp;
+  ইউনিট নং: ১/ক
+</section>
+
+<script>
+  const SHEET_NAME = "1/ka"; // আপনার শিটের নাম
+  const CELL_A1 = "D115"; // আপনি বলেছিলেন এখান থেকে নামটা নিতে হবে
+  
+  async function refreshFwaName() {
+    try {
+      const url = `${window.WEB_APP_URL}?action=cell&sheet=${encodeURIComponent(SHEET_NAME)}&a1=${encodeURIComponent(CELL_A1)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data.ok) {
+        document.getElementById("fwaName").textContent = data.value || "";
+      }
+    } catch (err) {
+      console.warn("নাম আপডেট হয়নি:", err);
+    }
+  }
+  
+  refreshFwaName();
+  setInterval(refreshFwaName, 15000);
+</script>
+
+    <h3 class="report-title">MIS Report-1</h3>
+
+    <div class="month-wrap">
+      <label class="month-box">
+  মাস-
+  <input type="month" id="monthPicker" class="month-input" data-range="1/ka!S6">
+</label>
+    </div>
+
+    <div class="divider"></div>
+  </main>
+
+  <div class="main-container">
+    <div class="top-mini-meta">
+      <p class="table-title">ক) পরিবার পরিকল্পনা পদ্ধতি</p>
+      <div class="mini-right">
+        <small>এমআইএস ফরম–১</small>
+        <small>পৃষ্ঠা নং–১</small>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <!-- === Table–1 (unchanged) === -->
+      <table class="data-table">
+        <colgroup>
+          <col class="col-side">
+          <col class="col-label">
+          <col class="col-data" span="14">
+          <col class="col-totalN">
+          <col class="col-totalPP">
+          <col class="col-grand">
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th rowspan="3" colspan="2"></th>
+            <th colspan="14">পদ্ধতি গ্রহণকারী</th>
+            <th colspan="2" rowspan="2">মোট</th>
+            <th rowspan="3">সর্বমোট</th>
+          </tr>
+          <tr>
+            <th colspan="2">খাবার বড়ি</th>
+            <th colspan="2">কনডম</th>
+            <th colspan="2">ইনজেকটেবল</th>
+            <th colspan="2">আইইউডি</th>
+            <th colspan="2">ইমপ্ল্যান্ট</th>
+            <th colspan="2">পুরুষ</th>
+            <th colspan="2">মহিলা</th>
+          </tr>
+          <tr>
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+            <!-- মোট -->
+            <th><div class="rotated-text-container"><span class="rotated-text">স্বাভাবিক</span></div></th>
+            <th><div class="rotated-text-container"><span class="rotated-text">প্রসব পরবর্তী</span></div></th>
+          </tr>
+        </thead>
+
+      <tbody>
+          <tr>
+            <td class="merged-col" colspan="2">পুরাতন</td>
+            <td><input type="number" value="0" data-range="1/ka!D13"></td>
+            <td><input type="number" value="0" data-range="1/ka!E13"></td>
+            <td><input type="number" value="0" data-range="1/ka!F13"></td>
+            <td><input type="number" value="0" data-range="1/ka!G13"></td>
+            <td><input type="number" value="0" data-range="1/ka!H13"></td>
+            <td><input type="number" value="0" data-range="1/ka!I13"></td>
+            <td><input type="number" value="0" data-range="1/ka!J13"></td>
+            <td><input type="number" value="0" data-range="1/ka!K13"></td>
+            <td><input type="number" value="0" data-range="1/ka!L13"></td>
+            <td><input type="number" value="0" data-range="1/ka!M13"></td>
+            <td><input type="number" value="0" data-range="1/ka!N13"></td>
+            <td><input type="number" value="0" data-range="1/ka!O13"></td>
+            <td><input type="number" value="0" data-range="1/ka!P13"></td>
+            <td><input type="number" value="0" data-range="1/ka!Q13"></td>
+            <td><input type="number" data-range="1/ka!R13"></td>
+            <td><input type="number" value="0" data-range="1/ka!S13"></td>
+            <td><input type="number" value="0" data-range="1/ka!T13"></td>
+          </tr>
+
+          <tr>
+            <td class="merged-col" colspan="2">নতুন</td>
+            <td><input type="number" value="0" data-range="1/ka!D14"></td>
+            <td><input type="number" value="0" data-range="1/ka!E14"></td>
+            <td><input type="number" value="0" data-range="1/ka!F14"></td>
+            <td><input type="number" value="0" data-range="1/ka!G14"></td>
+            <td><input type="number" value="0" data-range="1/ka!H14"></td>
+            <td><input type="number" value="0" data-range="1/ka!I14"></td>
+            <td><input type="number" value="0" data-range="1/ka!J14"></td>
+            <td><input type="number" value="0" data-range="1/ka!K14"></td>
+            <td><input type="number" value="0" data-range="1/ka!L14"></td>
+            <td><input type="number" value="0" data-range="1/ka!M14"></td>
+            <td><input type="number" value="0" data-range="1/ka!N14"></td>
+            <td><input type="number" value="0" data-range="1/ka!O14"></td>
+            <td><input type="number" value="0" data-range="1/ka!P14"></td>
+            <td><input type="number" value="0" data-range="1/ka!Q14"></td>
+            <td><input type="number" data-range="1/ka!R14"></td>
+            <td><input type="number" value="0" data-range="1/ka!S14"></td>
+            <td><input type="number" value="0" data-range="1/ka!T14"></td>
+          </tr>
+
+          <tr>
+            <td class="merged-col" colspan="2">চলতি মাসের মোট</td>
+            <td><input type="number" value="0" data-range="1/ka!D15"></td>
+            <td><input type="number" value="0" data-range="1/ka!E15" ></td>
+            <td><input type="number" value="0" data-range="1/ka!F15"></td>
+            <td><input type="number" value="0" data-range="1/ka!G15"></td>
+            <td><input type="number" value="0" data-range="1/ka!H15"></td>
+            <td><input type="number" value="0" data-range="1/ka!I15"></td>
+            <td><input type="number" value="0" data-range="1/ka!J15"></td>
+            <td><input type="number" value="0" data-range="1/ka!K15"></td>
+            <td><input type="number" value="0" data-range="1/ka!L15"></td>
+            <td><input type="number" value="0" data-range="1/ka!M15"></td>
+            <td><input type="number" value="0" data-range="1/ka!N15"></td>
+            <td><input type="number" value="0" data-range="1/ka!O15"></td>
+            <td><input type="number" value="0" data-range="1/ka!P15"></td>
+            <td><input type="number" value="0" data-range="1/ka!Q15"></td>
+            <td><input type="number" data-range="1/ka!R15"></td>
+            <td><input type="number" value="0" data-range="1/ka!S15"></td>
+            <td><input type="number" value="0" data-range="1/ka!T15"></td>
+          </tr>
+
+          <tr>
+            <td class="merged-col" colspan="2">পূর্ববর্তী মাসের মোট</td>
+            <td><input type="number" value="0" data-range="1/ka!D16"></td>
+            <td><input type="number" value="0" data-range="1/ka!E16"></td>
+            <td><input type="number" value="0" data-range="1/ka!F16"></td>
+            <td><input type="number" value="0" data-range="1/ka!G16"></td>
+            <td><input type="number" value="0" data-range="1/ka!H16"></td>
+            <td><input type="number" value="0" data-range="1/ka!I16"></td>
+            <td><input type="number" value="0" data-range="1/ka!J16"></td>
+            <td><input type="number" value="0" data-range="1/ka!K16"></td>
+            <td><input type="number" value="0" data-range="1/ka!L16"></td>
+            <td><input type="number" value="0" data-range="1/ka!M16"></td>
+            <td><input type="number" value="0" data-range="1/ka!N16"></td>
+            <td><input type="number" value="0" data-range="1/ka!O16"></td>
+            <td><input type="number" value="0" data-range="1/ka!P16"></td>
+            <td><input type="number" value="0" data-range="1/ka!Q16"></td>
+            <td><input type="number" data-range="1/ka!R16"></td>
+            <td><input type="number" value="0" data-range="1/ka!S16"></td>
+            <td><input type="number" value="0" data-range="1/ka!T16"></td>
+          </tr>
+
+          <tr>
+            <td class="merged-col" colspan="2">ইউনিটের সর্বমোট</td>
+            <td><input type="number" value="0" data-range="1/ka!D17"></td>
+            <td><input type="number" value="0" data-range="1/ka!E17"></td>
+            <td><input type="number" value="0" data-range="1/ka!F17"></td>
+            <td><input type="number" value="0" data-range="1/ka!G17"></td>
+            <td><input type="number" value="0" data-range="1/ka!H17"></td>
+            <td><input type="number" value="0" data-range="1/ka!I17"></td>
+            <td><input type="number" value="0" data-range="1/ka!J17"></td>
+            <td><input type="number" value="0" data-range="1/ka!K17"></td>
+            <td><input type="number" value="0" data-range="1/ka!L17"></td>
+            <td><input type="number" value="0" data-range="1/ka!M17"></td>
+            <td><input type="number" value="0" data-range="1/ka!N17"></td>
+            <td><input type="number" value="0" data-range="1/ka!O17"></td>
+            <td><input type="number" value="0" data-range="1/ka!P17"></td>
+            <td><input type="number" value="0" data-range="1/ka!Q17"></td>
+            <td><input type="number" data-range="1/ka!R17"></td>
+            <td><input type="number" value="0" data-range="1/ka!S17"></td>
+            <td><input type="number" value="0" data-range="1/ka!T17"></td>
+          </tr>
+
+          <!-- তিনটি সাব-রো -->
+          <tr>
+            <td rowspan="3" class="gray-bg side-vertical">
+              <span class="v-wrap"> চলতি মাসে ছেড়ে দিয়েছে পরিবর্তনহয়েছে</span>
+            </td>
+            <td class="label-cell">কোন পদ্ধতি<br>নেয়নি</td>
+            <td><input type="number" value="0" data-range="1/ka!D18"></td>
+	    <td><input type="number" value="0" data-range="1/ka!E18"></td>
+            <td><input type="number" value="0" data-range="1/ka!F18"></td>
+	    <td><input type="number" value="0" data-range="1/ka!G18"></td>
+            <td><input type="number" value="0" data-range="1/ka!H18"></td>
+	    <td><input type="number" value="0" data-range="1/ka!I18"></td>
+            <td><input type="number" value="0" data-range="1/ka!J18"></td>
+	    <td><input type="number" value="0" data-range="1/ka!K18"></td>
+            <td><input type="number" value="0" data-range="1/ka!L18"></td>
+	    <td><input type="number" value="0" data-range="1/ka!M18"></td>
+            <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+            <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+            <td><input type="number" data-range="1/ka!R18"></td>
+            <td><input type="number" value="0" data-range="1/ka!S18"></td>
+            <td><input type="number" value="0" data-range="1/ka!T18"></td>
+          </tr>
+
+          <tr>
+            <td class="label-cell">অন্য পদ্ধতি<br>নিয়েছে</td>
+            <td><input type="number" value="0" data-range="1/ka!D19"></td>
+	    <td><input type="number" value="0" data-range="1/ka!E19"></td>
+            <td><input type="number" value="0" data-range="1/ka!F19"></td>
+	    <td><input type="number" value="0" data-range="1/ka!G19"></td>
+            <td><input type="number" value="0" data-range="1/ka!H19"></td>
+	    <td><input type="number" value="0" data-range="1/ka!I19"></td>
+            <td><input type="number" value="0" data-range="1/ka!J19"></td>
+	    <td><input type="number" value="0" data-range="1/ka!K19"></td>
+            <td><input type="number" value="0" data-range="1/ka!L19"></td>
+	    <td><input type="number" value="0" data-range="1/ka!M19"></td>
+            <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+            <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+            <td><input type="number" data-range="1/ka!R19"></td>
+            <td><input type="number" value="0" data-range="1/ka!S19"></td>
+            <td><input type="number" value="0" data-range="1/ka!T19"></td>
+          </tr>
+
+          <tr>
+            <td class="label-cell">স্বাভাবিক প্রসব পরবর্তী /<br>মেয়াদ উত্তীর্ণ</td>
+            <td><input type="number" value="0" data-range="1/ka!D20"></td>
+	    <td><input type="number" value="0" data-range="1/ka!E20"></td>
+            <td><input type="number" value="0" data-range="1/ka!F20"></td>
+	    <td><input type="number" value="0" data-range="1/ka!G20"></td>
+            <td><input type="number" value="0" data-range="1/ka!H20"></td>
+	    <td><input type="number" value="0" data-range="1/ka!I20"></td>
+            <td><input type="number" value="0" data-range="1/ka!J20"></td>
+	    <td><input type="number" value="0" data-range="1/ka!K20"></td>
+            <td><input type="number" value="0" data-range="1/ka!L20"></td>
+	    <td><input type="number" value="0" data-range="1/ka!M20"></td>
+            <td><input type="number" value="0" data-range="1/ka!N20"></td>
+	    <td><input type="number" value="0" data-range="1/ka!O20"></td>
+            <td><input type="number" value="0" data-range="1/ka!P20"></td>
+	    <td><input type="number" value="0" data-range="1/ka!Q20"></td>
+            <td><input type="number" data-range="1/ka!R20"></td>
+            <td><input type="number" value="0" data-range="1/ka!S20"></td>
+            <td><input type="number" value="0" data-range="1/ka!T20"></td>
+          </tr>
+
+          <tr>
+            <td class="merged-col" colspan="2">পদ্ধতির জন্য প্রেরণ</td>
+            <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+	    <td><input type="number" value="0" data-range="1/ka!H21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!I21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!J21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!K21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!L21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!M21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!N21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!O21"></td>
+            <td><input type="number" value="0" data-range="1/ka!P21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!Q21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!R21"></td>
+	    <td><input type="number" value="0" data-range="1/ka!S21"></td>
+	    <td><input type="number" data-range="1/ka!T21"></td>
+          </tr>
+
+          <tr>
+            <td class="merged-col" colspan="2">পার্শ্ব প্রতিক্রিয়া<br> /জটিলতার জন্য প্রেরণ</td>
+            <td><input type="number" value="0" data-range="1/ka!D22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!E22"></td>
+	    <td><input type="number" value=""></td>
+	    <td><input type="number" value=""></td>
+	    <td><input type="number" value="0" data-range="1/ka!H22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!I22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!J22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!K22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!L22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!M22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!N22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!O22"></td>
+            <td><input type="number" value="0" data-range="1/ka!P22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!Q22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!R22"></td>
+	    <td><input type="number" value="0" data-range="1/ka!S22"></td>
+	    <td><input type="number" data-range="1/ka!T22"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CAR -->
+    <div class="stats-section">
+      <div class="tbl4">
+        <div class="cell">চলতি মাসে পরিদর্শিত সক্ষম দম্পতির সংখ্যা</div>
+        <div class="cell numcell"><input type="number" value="0" data-range="1/ka!G24" id="currentMonth" class="numInput" min="0"></div>
+
+        <div class="cell">ইউনিটের মোট সক্ষম দম্পতির সংখ্যা</div>
+        <div class="cell numcell"><input type="number" value="0" data-range="1/ka!Q24" id="totalCouple" class="numInput" min="0" readonly></div>
+
+        <div class="cell row2">পূর্ববর্তী মাসে পরিদর্শিত সক্ষম দম্পতির সংখ্যা</div>
+        <div class="cell numcell row2"><input type="number" value="0" data-range="1/ka!G25" id="previousMonth" class="numInput" min="0"></div>
+
+        <div class="cell row2">চলতি মাসে নব দম্পতির সংখ্যা</div>
+        <div class="cell numcell row2"><input type="number" value="0" data-range="1/ka!Q25" id="newCouple" class="numInput" min="0"></div>
+      </div>
+
+      <div class="car">
+        <div class="carLabel">পদ্ধতি<br>গ্রহণকারীর<br>হার (CAR)</div>
+        <div class="fraction" aria-label="CAR ভগ্নাংশ">
+          <div class="top">
+            <span>ইউনিটের সর্বমোট পদ্ধতি গ্রহণকারী</span>
+            <input type="number" value="0" data-range="1/ka!L27" id="methodUser" class="numInput" min="0" readonly>
+          </div>
+          <div class="bottom">
+            <span>ইউনিটের সর্বমোট সক্ষম দম্পতির</span>
+            <input type="number" value="0" data-range="1/ka!L28" id="denominator" class="numInput" min="0" readonly>
+          </div>
+        </div>
+        <div class="ops">× 100 =</div>
+        <div class="result">
+          <input type="number" value="0" data-range="1/ka!P27" id="carPercent" class="numInput" readonly> %
+        </div>
+      </div>
+    </div>
+
+    <!-- RH -->
+    <section class="sheet rh">
+      <h2 class="title">খ) প্রজনন স্বাস্থ্য সেবা</h2>
+      <div class="scroll">
+        <table aria-label="খ) প্রজনন স্বাস্থ্য সেবা">
+          <colgroup><col><col><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <th colspan="3">সেবা</th>
+              <th>তথ্য</th>
+              <th>সেবা</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- চলতি মাসের গর্ভবতী -->
+            <tr>
+              <td class="cat" rowspan="3">চলতি মাসে গর্ভবতীর সংখ্যা</td>
+              <td colspan="2">পুরাতন</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H31"></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td colspan="2">নতুন</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H32"></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td colspan="2">মোট</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H33" readonly></td>
+              <td>—</td>
+            </tr>
+
+            <tr>
+              <td colspan="3">পূর্ববর্তী মাসের মোট গর্ভবতীর সংখ্যা</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H34"></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td colspan="3">গর্ভপাত/মিসক্যারেজ এর সংখ্যা</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H35"></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td colspan="3">ইউনিটের সর্বমোট গর্ভবতীর সংখ্যা </td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H36" readonly></td>
+              <td>—</td>
+            </tr>
+
+            <!-- গর্ভকালীন সেবা -->
+            <tr>
+              <td class="cat" rowspan="7">গর্ভকালীন সেবা</td>
+              <td colspan="2">পরিদর্শন-১</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H37"></td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!I37"></td>
+            </tr>
+            <tr><td colspan="2">পরিদর্শন-২</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H38"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I38"></td>
+	    </tr>
+            <tr><td colspan="2">পরিদর্শন-৩</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H39"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I39"></td>
+	    </tr>
+            <tr><td colspan="2">পরিদর্শন-৪</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H40"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I40"></td>
+	    </tr>
+            <tr><td colspan="2">প্রসব পরবর্তী পরিবার পরিকল্পনা পদ্ধতি বিষয়ে কাউন্সেলিং</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H41"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I41"></td></tr>
+            <tr><td colspan="2">মিসোপ্রোস্টল বড়ি সরবরাহ প্রাপ্ত গর্ভবতী</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H42"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I42"></td></tr>
+            <tr><td colspan="2">৭.১% ক্লোরোহেক্সিডিন সরবরাহ প্রাপ্ত গর্ভবতী</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H43"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I43"></td></tr>
+
+            <!-- প্রসব সেবা -->
+            <tr>
+              <td class="cat" rowspan="7">প্রসব সেবা</td>
+              <td class="subcat" rowspan="2">বাড়ি</td>
+              <td data-key="src-trained">প্রশিক্ষণ প্রাপ্ত ব্যাক্তি দ্বারা</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H44"></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td data-key="src-untrained">প্রশিক্ষণ বিহীন ব্যাক্তি দ্বারা</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H45"></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td class="subcat" rowspan="2">হাসপাতাল/ক্লিনিক</td>
+              <td data-key="src-normal">স্বাভাবিক</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H46"></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td data-key="src-cs">সিজারিয়ান</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H47"></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td colspan="2">বাড়িতে প্রসব করানো হয়েছে</td>
+              <td>—</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!I48"></td>
+            </tr>
+            <tr>
+              <td colspan="2">প্রসবের তৃতীয় ধাপের সক্রিয় ব্যবস্থাপনা (AMTSL) অনুসরণ করে প্রসব করানো হয়েছে</td>
+              <td>—</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!I49"></td>
+            </tr>
+            <tr>
+              <td colspan="2" data-key="tgt-miso-eaten">মিসোপ্রোস্টোল বড়ি খাওয়ানো হয়েছে</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H50"></td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!I50"></td>
+            </tr>
+
+            <!-- প্রসবোত্তর সেবা (মা) -->
+            <tr>
+              <td class="cat" rowspan="6">প্রসবোত্তর সেবা</td>
+              <td class="subcat" rowspan="6">মা</td>
+              <td data-key="tgt-mom-pnc1">পরিদর্শন-১</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!H51"></td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!I51"></td>
+            </tr>
+            <tr><td>পরিদর্শন-২</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H52"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I52"></td></tr>
+            <tr><td>পরিদর্শন-৩</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H53"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I53"></td></tr>
+            <tr><td>পরিদর্শন-৪</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H54"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I54"></td></tr>
+            <tr><td>বাড়িতে ডেলিভারীর ক্ষেত্রে প্রশিক্ষণ প্রাপ্ত ব্যাক্তি দ্বারা ২ দিনের মধ্যে প্রসবোত্তর সেবা গ্রহণকারীর</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H55"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I55"></td></tr>
+            <tr><td data-key="tgt-mom-ppfp">প্রসব পরবর্তী পরিবার পরিকল্পনা পদ্ধতি বিষয়ে কাউন্সেলিং</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!H56"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!I56"></td></tr>
+
+            <!-- প্রসবোত্তর সেবা (নবজাতক) -->
+            <tr>
+              <td class="cat" rowspan="9">প্রসবোত্তর সেবা</td>
+              <td class="subcat" rowspan="9">নবজাতক</td>
+              <td data-key="tgt-nb-wipe1m">১ মিনিটের মধ্যে মোছানোর সংখ্যা</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!S31"></td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!T31"></td>
+            </tr>
+            <tr><td data-key="tgt-nb-chx">নাড়ি কাটার পর ৭.১% ক্লোরোহেক্সিডিন ব্যবহারের সংখ্যা</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S32"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T32"></td></tr>
+            <tr><td data-key="tgt-nb-s2s">নাড়ি কাটার পর মায়ের ত্বকে-ত্বক স্পর্শ প্রাপ্ত নবজাতকের সংখ্যা</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S34"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T34"></td></tr>
+            <tr><td data-key="tgt-nb-bf1h">জন্মের ১ ঘন্টার মধ্যে বুকের দুধ খাওয়ানোর সংখ্যা</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S36"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T36"></td></tr>
+            <tr><td data-key="tgt-nb-bf1h">জন্মকালীন শ্বাসকষ্টে আক্রান্ত শিশুকে ব্যাগ ও মাস্ক ব্যবহার করে রিসাসিটেইট করার সংখ্যা</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S37"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T37"></td></tr>
+            <tr><td data-key="tgt-nb-pnc1">পরিদর্শন-১</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S39"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T39"></td></tr>
+            <tr><td>পরিদর্শন-২</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S40"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T40"></td></tr>
+            <tr><td>পরিদর্শন-৩</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S41"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T41"></td></tr>
+            <tr><td>পরিদর্শন-৪</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S42"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T42"></td></tr>
+
+            <!-- রেফারকৃত -->
+            <tr>
+              <td class="cat" rowspan="3">রেফারকৃত</td>
+              <td colspan="2">ঝুঁকিপূর্ণ/জটিল গর্ভবতীর সংখ্যা</td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!S43"></td>
+              <td><input class="num-in" type="number" value="0" data-range="1/ka!T43"></td>
+            </tr>
+            <tr><td colspan="2">একলাম্পসিয়া রোগিকে লোডিং ডোজ MgSO₄ ইনজেকশন দিয়ে রেফার সংখ্যা</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S44"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T44"></td></tr>
+            <tr><td colspan="2">নবজাতককে জটিলতার জন্য রেফার সংখ্যা</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S46"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T46"></td></tr>
+
+            <!-- কিশোর-কিশোরীর সেবা -->
+            <tr>
+              <td class="cat" rowspan="9">কিশোর-কিশোরীর সেবা (১০–১৯ বছর) কাউন্সেলিং</td>
+              <td colspan="2">বয়ঃসন্ধিকালীন পরিবর্তন</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S47"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T47"></td>
+            </tr>
+            <tr><td colspan="2">বাল্যবিবাহ ও কিশোরী মাতৃত্বের কুফল</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S48"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T48"></td></tr>
+            <tr><td colspan="2">কিশোরীকে আয়রন ও ফলিক এসিড বড়ি</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S49"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T49"></td></tr>
+            <tr><td colspan="2">প্রজননতন্ত্রের সংক্রমণ ও যৌনবাহিত রোগ</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S50"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T50"></td></tr>
+            <tr><td colspan="2">বিভিন্ন ধরনের পুষ্টিকর ও সুষম খাবার</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S51"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T51"></td></tr>
+            <tr><td colspan="2">কৈশোর সহিংসতা প্রতিরোধ</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S52"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T52"></td></tr>
+            <tr><td colspan="2">মানসিক সমস্যা এবং মাদকাসক্তি প্রতিরোধ ও নিরাময়</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S53"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T53"></td></tr>
+            <tr><td colspan="2">কিশোর-কিশোরীর পরিষ্কার-পরিচ্ছন্নতা ও কিশোরীর স্যানিটারি প্যাড ব্যবহার</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S54"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T54"></td></tr>
+            <tr><td colspan="2">রেফার</td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!S56"></td>
+	      <td><input class="num-in" type="number" value="0" data-range="1/ka!T56"></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======= PAGE 2 ======= -->
+  <div class="normal-header">
+    এমআইএস ফরম–১<br>পৃষ্ঠা নং–২
+  </div>
+
+  <!-- খ) -->
+  <div class="sec-h">খ) প্রজনন স্বাস্থ্য সেবা:</div>
+  <div class="wrap-scroll kh">
+    <table>
+      <colgroup>
+        <col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%">
+        <col style="width:17%"><col style="width:13%"><col style="width:13%">
+      </colgroup>
+      <tr>
+        <th colspan="5">টি টি প্রাপ্ত মহিলার সংখ্যা<br><span style="font-weight:400;">(তথ্য)</span></th>
+        <th rowspan="2">ইসিপি গ্রহণকারীর<br>সংখ্যা (তথ্য)</th>
+        <th colspan="2">বন্ধ্যা দম্পতির তথ্য</th>
+      </tr>
+      <tr>
+        <th>১ম</th><th>২য়</th><th>৩য়</th><th>৪র্থ</th><th>৫ম</th>
+        <th>পরামর্শ প্রাপ্ত</th><th>রেফারকৃত</th>
+      </tr>
+      <tr>
+        <td><input type="number" value="0" data-range="1/ka!A63" /></td>
+        <td><input type="number" value="0" data-range="1/ka!C63" /></td>
+        <td><input type="number" value="0" data-range="1/ka!D63" /></td>
+        <td><input type="number" value="0" data-range="1/ka!F63" /></td>
+        <td><input type="number" value="0" data-range="1/ka!H63" /></td>
+        <td><input type="number" value="0" data-range="1/ka!J63" /></td>
+        <td><input type="number" value="0" data-range="1/ka!O63" /></td>
+        <td><input type="number" value="0" data-range="1/ka!R63" /></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- গ) -->
+  <div class="sec-h">গ) শিশু (০–৫ বছর) সেবা:</div>
+  <div class="wrap-fit">
+    <table class="service-left">
+      <colgroup>
+        <col style="width:10%"><col style="width:25%"><col style="width:25%"><col style="width:20%"><col style="width:20%">
+      </colgroup>
+      <tr>
+        <th colspan="3">সেবার ধরন</th><th>তথ্য</th><th>সেবা</th>
+      </tr>
+
+      <tr>
+        <td class="vside" rowspan="14">টিকা প্রাপ্ত (০০–১৫ মাস বয়সী)শিশুর সংখ্যা </td>
+        <td colspan="2" class="tl">বিসিজি</td>
+        <td><input type="number" value="0" data-range="1/ka!G68"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+
+      <tr><td rowspan="3" class="tl">পেন্টাভ্যালেন্ট<br><span style="font-weight:400">(ডিপিটি, হেপ-বি, হিব)</span></td><td class="tl">১</td>
+	<td><input type="number" value="0" data-range="1/ka!G69"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">২</td>
+	<td><input type="number" value="0" data-range="1/ka!G70"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">৩</td><td>
+	<input type="number" value="0" data-range="1/ka!G71"></td>
+	<td class="blocked">&nbsp;</td></tr>
+
+      <tr><td rowspan="3" class="tl">পিসিভি টিকা</td><td class="tl">১</td>
+	<td><input type="number" value="0" data-range="1/ka!G72"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">২</td>
+	<td><input type="number" value="0" data-range="1/ka!G73"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">৩</td>
+	<td><input type="number" value="0" data-range="1/ka!G74"></td>
+	<td class="blocked">&nbsp;</td></tr>
+
+      <tr><td rowspan="3" class="tl">বিওপিভি</td><td class="tl">১</td>
+	<td><input type="number" value="0" data-range="1/ka!G75"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">২</td>
+	<td><input type="number" value="0" data-range="1/ka!G76"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">৩</td>
+	<td><input type="number" value="0" data-range="1/ka!G77"></td>
+	<td class="blocked">&nbsp;</td></tr>
+
+      <tr><td rowspan="2" class="tl">আইপিভি (ফ্র্যাকশনাল)</td><td class="tl">১</td>
+	<td><input type="number" value="0" data-range="1/ka!G78"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">২</td>
+	<td><input type="number" value="0" data-range="1/ka!G79"></td>
+	<td class="blocked">&nbsp;</td></tr>
+
+      <tr><td rowspan="2" class="tl">এমআর টিকা</td><td class="tl">১</td>
+	<td><input type="number" value="0" data-range="1/ka!G80"></td>
+	<td class="blocked">&nbsp;</td></tr>
+      <tr><td class="tl">২</td>
+	<td><input type="number" value="0" data-range="1/ka!G81"></td>
+	<td class="blocked">&nbsp;</td></tr>
+
+      <tr>
+        <td colspan="2" rowspan="3" style="font-weight:700;" class="tl">রেফারকৃত শিশুর সংখ্যা</td>
+        <td class="tl">খুব মারাত্মক রোগ</td>
+        <td><input type="number" value="0" data-range="1/ka!G82"></td>
+        <td><input type="number" value="0" data-range="1/ka!H82"></td>
+      </tr>
+      <tr><td class="tl">নিউমোনিয়া</td>
+	<td><input type="number" value="0" data-range="1/ka!G83"></td>
+	<td><input type="number" value="0" data-range="1/ka!H83"></td></tr>
+      <tr><td class="tl">ডায়রিয়া</td>
+	<td><input type="number" value="0" data-range="1/ka!G84"></td>
+	<td><input type="number" value="0" data-range="1/ka!H84"></td></tr>
+    </table>
+  </div>
+
+  <!-- ঘ) -->
+  <div class="sec-h">ঘ) জন্ম–মৃত্যু:</div>
+  <div class="wrap-fit-wide">
+    <table>
+      <colgroup>
+        <col style="width:6%"><col style="width:10%"><col style="width:44%"><col style="width:20%"><col style="width:20%">
+      </colgroup>
+
+      <tr>
+        <th colspan="3">সেবার ধরন</th><th>তথ্য</th><th>সেবা</th>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="tl">মোট জীবিত জন্মের সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!R68" readonly></td>
+        <td><input type="number" value="0" data-range="1/ka!S68" readonly></td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="tl">কম জন্ম ওজন (জন্ম ওজন ২৫০০ গ্রামের কম) জন্মগ্রহণকারী নবজাতক এর সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!R69"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="tl">কম জন্ম ওজন (জন্ম ওজন ২০০০ গ্রামের কম) জন্মগ্রহণকারী নবজাতকের সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!R71"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="tl">অপরিণত (৩৭ সপ্তাহের পূর্বে জন্ম) নবজাতক এর সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!R73"></td>
+        <td><input type="number" value="0" data-range="1/ka!S73"></td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="tl"><strong>মৃত জন্ম (Still Birth)</strong></td>
+        <td><input type="number" value="0" data-range="1/ka!R75"></td>
+        <td><input type="number" value="0" data-range="1/ka!S75"></td>
+      </tr>
+
+      <tr>
+        <td rowspan="10" class="vside">মৃতের সংখ্যা</td>
+        <td rowspan="4" class="vside">এক বছরের কম<br>মৃত শিশুর সংখ্যা</td>
+        <td class="tl">০–৭ দিন</td>
+        <td><input id="age_0_7" type="number" value="0" data-range="1/ka!R76"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="tl">৮–২৮ দিন</td>
+        <td><input id="age_8_28" type="number" value="0" data-range="1/ka!R77"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="tl">২৯ দিন–১&lt; বছর</td>
+        <td><input id="age_29_1y" type="number" value="0" data-range="1/ka!R78"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="tl"><strong>মোট</strong></td>
+        <td><input id="age_total" type="number" value="0" data-range="1/ka!R79" readonly></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+
+      <tr>
+        <td colspan="2" class="tl">১–&lt;৫ বছর মৃত শিশুর সংখ্যা</td>
+        <td><input id="child_1_5" type="number" value="0" data-range="1/ka!R80"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">মাতৃ মৃত্যুর সংখ্যা</td>
+        <td><input id="maternal" type="number" value="0" data-range="1/ka!R81"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">অন্যান্য মৃত্যুর সংখ্যা</td>
+        <td><input id="other" type="number" value="0" data-range="1/ka!R82"></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl"><strong>সর্বমোট মৃত্যুর সংখ্যা</strong></td>
+        <td><input id="grand_total" type="number" value="0" data-range="1/ka!R83" readonly></td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ঙ) -->
+  <div class="sec-h">ঙ) পুষ্টি সেবা:</div>
+  <div class="wrap-fit">
+    <!-- টেবিল ১ -->
+    <table class="chunk head-left">
+      <tr><th colspan="4">গর্ভবতী ও ০–২৩ মাস বয়সী শিশুর মা</th></tr>
+      <tr>
+        <th colspan="2">সেবার ধরন</th>
+        <th>গর্ভবতী মা</th>
+        <th>শিশুর মা<br>০–২৩ মাস</th>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">আয়রন ফলিক এসিড বড়ি এবং বাড়তি খাবারের উপর কাউন্সেলিং</td>
+        <td><input type="number" value="0" data-range="1/ka!G90"></td>
+        <td><input type="number" value="0" data-range="1/ka!H90"></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">আয়রন ফলিক এসিড বড়ি বিতরণ করা হয়েছে</td>
+        <td><input type="number" value="0" data-range="1/ka!G91"></td>
+        <td><input type="number" value="0" data-range="1/ka!H91"></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">মায়ের দুধ ও পরিপূরক খাবারের উপর কাউন্সেলিং</td>
+        <td><input type="number" value="0" data-range="1/ka!G92"></td>
+        <td><input type="number" value="0" data-range="1/ka!H92"></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">শিশুকে মাল্টিপল মাইক্রোনিউট্রিয়েন্ট পাউডার(এমএনপি) খাওয়ানো বিষয়ে কাউন্সেলিং</td>
+        <td class="blocked">&nbsp;</td>
+        <td><input type="number" value="0" data-range="1/ka!H93"></td>
+      </tr>
+    </table>
+
+    <!-- টেবিল ২ -->
+    <table class="chunk head-left">
+      <tr><th colspan="5">০–৫৯ মাস বয়সী শিশু</th></tr>
+      <tr>
+        <th colspan="2">সেবার ধরন</th>
+        <th>০–৫ মাস</th>
+        <th>৬–২৩ মাস</th>
+        <th>২৪–৫৯ মাস</th>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">৬ মাস পর্যন্ত শুধুমাত্র বুকের দুধ খাওয়ানো হয়েছে/হচ্ছে</td>
+        <td><input type="number" value="0" data-range="1/ka!Q90"></td>
+        <td class="blocked">&nbsp;</td>
+        <td class="blocked">&nbsp;</td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">জন্মের ৬ মাস পর হতে পরিপূরক খাবার খাওয়ানো হয়েছে/হচ্ছে</td>
+        <td class="blocked">&nbsp;</td>
+        <td><input type="number" value="0" data-range="1/ka!R91"></td>
+        <td><input type="number" value="0" data-range="1/ka!S91"></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">মাল্টিপল মাইক্রোনিউট্রিয়েন্ট পাউডার (এমএনপি) পেয়েছে</td>
+        <td class="blocked">&nbsp;</td>
+        <td><input type="number" value="0" data-range="1/ka!R92"></td>
+        <td><input type="number" value="0" data-range="1/ka!S92"></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">MAM আক্রান্ত শিশুর সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!Q93"></td>
+        <td><input type="number" value="0" data-range="1/ka!R93"></td>
+        <td><input type="number" value="0" data-range="1/ka!S93"></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="tl">SAM আক্রান্ত রেফারকৃত শিশুর সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!Q94"></td>
+        <td><input type="number" value="0" data-range="1/ka!R94"></td>
+        <td><input type="number" value="0" data-range="1/ka!S94"></td>
+      </tr>
+    </table>
+
+    <!-- টেবিল ৩: সারাংশ -->
+    <table class="mini chunk">
+      <colgroup>
+        <col class="left-col"><col class="input-col">
+        <col class="right-col"><col class="input-right">
+      </colgroup>
+      <tr>
+        <td class="tl">স্যাটেলাইট ক্লিনিকে উপস্থিতির সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!G97"></td>
+        <td class="tl">ইপিআই সেশনে উপস্থিতির সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!R97"></td>
+      </tr>
+      <tr>
+        <td class="tl">কমিউনিটি ক্লিনিকে উপস্থিতির সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!G99"></td>
+        <td class="tl">অনুষ্ঠিত উঠান বৈঠকে উপস্থিতির সংখ্যা</td>
+        <td><input type="number" value="0" data-range="1/ka!R99"></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- চ) -->
+  <div class="sec-h">চ) মাসিক মওজুদ ও বিতরণের হিসাব বিষয়ক:</div>
+  <div class="wrap-scroll-wide">
+    <table class="inv" id="invTable">
+      <colgroup>
+        <col style="width:var(--inv-lblW)"><!-- ইস্যু -->
+        <col style="width:var(--inv-lblW)"><!-- ভাউচার নং -->
+        <!-- ১১টি ইনপুট-কলাম -->
+        <col style="width:var(--inv-colW)"><col style="width:var(--inv-colW)"><!-- খাবার বড়ি -->
+        <col style="width:var(--inv-colW)"><!-- কনডম -->
+        <col style="width:var(--inv-colW)"><col style="width:var(--inv-colW)"><!-- ইনজেকটেবল -->
+        <col style="width:var(--inv-colW)"><!-- ইসিপি -->
+        <col style="width:var(--inv-colW)"><!-- মিসো-প্রোস্টল -->
+        <col style="width:var(--inv-colW)"><!-- ৭.১% ক্লোরোহেক্সিডিন -->
+        <col style="width:var(--inv-colW)"><!-- এমএনপি -->
+        <col style="width:var(--inv-colW)"><!-- আয়রন ফলিক এসিড -->
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th rowspan="2" colspan="2">ইস্যু<br>ভাউচার নং</th>
+          <th colspan="2">খাবার বড়ি (চক্র)</th>
+          <th rowspan="2">কনডম<br>(নিরাপদ) পিস</th>
+          <th colspan="2">ইনজেকটেবল</th>
+          <th rowspan="2">ইসিপি<br>(ডোজ)</th>
+          <th rowspan="2">মিসো-প্রোস্টল<br>(ডোজ)</th>
+          <th rowspan="2">৭.১% ক্লোরোহেক্সিডিন<br>(বোতল)</th>
+          <th rowspan="2">এমএনপি<br>(স্যাচেট)</th>
+          <th rowspan="2">আয়রন ফলিক এসিড<br>(সংখ্যা)</th>
+        </tr>
+        <tr>
+          <th>সুখী</th>
+          <th>আপন</th>
+          <th>ভায়াল</th>
+          <th>সিরিঞ্জ</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr class="input-row" data-row="prev">
+          <td class="tl" colspan="2">পূর্বের মওজুদ</td>
+          <td><input type="number" value="0" data-range="1/ka!D103"></td>
+	  <td><input type="number" value="0" data-range="1/ka!F103"></td>
+          <td><input type="number" value="0" data-range="1/ka!H103"></td>
+          <td><input type="number" value="0" data-range="1/ka!J103"></td>
+	  <td><input type="number" value="0" data-range="1/ka!L103"></td>
+          <td><input type="number" value="0" data-range="1/ka!N103"></td>
+          <td><input type="number" value="0" data-range="1/ka!P103"></td>
+          <td><input type="number" value="0" data-range="1/ka!R103"></td>
+          <td><input type="number" value="0" data-range="1/ka!S103"></td>
+          <td><input type="number" value="0" data-range="1/ka!T103"></td>
+        </tr>
+
+        <tr class="input-row" data-row="recv">
+          <td class="tl" colspan="2">চলতি মাসে পাওয়া গেছে (+)</td>
+          <td><input type="number" value="0" data-range="1/ka!D104"></td>
+	  <td><input type="number" value="0" data-range="1/ka!F104"></td>
+          <td><input type="number" value="0" data-range="1/ka!H104"></td>
+          <td><input type="number" value="0" data-range="1/ka!J104"></td>
+	  <td><input type="number" value="0" data-range="1/ka!L104"></td>
+          <td><input type="number" value="0" data-range="1/ka!N104"></td>
+          <td><input type="number" value="0" data-range="1/ka!P104"></td>
+          <td><input type="number" value="0" data-range="1/ka!R104"></td>
+          <td><input type="number" value="0" data-range="1/ka!S104"></td>
+          <td><input type="number" value="0" data-range="1/ka!T104"></td>
+        </tr>
+
+        <tr class="input-row" data-row="current">
+          <td class="tl" colspan="2">চলতি মাসের মোট মওজুদ</td>
+          <td><input type="number" value="0" data-range="1/ka!D105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!F105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!H105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!J105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!L105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!N105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!P105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!R105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!S105" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!T105" readonly></td>
+        </tr>
+
+        <!-- সমন্বয় -->
+        <tr class="input-row" data-row="adj_plus">
+          <td class="tl" rowspan="2">সমন্বয়</td>
+          <td class="adj-plus"></td>
+          <td><input type="number" value="0" data-range="1/ka!D106"></td>
+	  <td><input type="number" value="0" data-range="1/ka!F106"></td>
+          <td><input type="number" value="0" data-range="1/ka!H106"></td>
+          <td><input type="number" value="0" data-range="1/ka!J106"></td>
+	  <td><input type="number" value="0" data-range="1/ka!L106"></td>
+          <td><input type="number" value="0" data-range="1/ka!N106"></td>
+          <td><input type="number" value="0" data-range="1/ka!P106"></td>
+          <td><input type="number" value="0" data-range="1/ka!R106"></td>
+          <td><input type="number" value="0" data-range="1/ka!S106"></td>
+          <td><input type="number" value="0" data-range="1/ka!T106"></td>
+        </tr>
+        <tr class="input-row" data-row="adj_minus">
+          <td class="adj-minus"></td>
+          <td><input type="number" value="0" data-range="1/ka!D107"></td>
+	  <td><input type="number" value="0" data-range="1/ka!F107"></td>
+          <td><input type="number" value="0" data-range="1/ka!H107"></td>
+          <td><input type="number" value="0" data-range="1/ka!J107"></td>
+	  <td><input type="number" value="0" data-range="1/ka!L107"></td>
+          <td><input type="number" value="0" data-range="1/ka!N107"></td>
+          <td><input type="number" value="0" data-range="1/ka!P107"></td>
+          <td><input type="number" value="0" data-range="1/ka!R107"></td>
+          <td><input type="number" value="0" data-range="1/ka!S107"></td>
+          <td><input type="number" value="0" data-range="1/ka!T107"></td>
+        </tr>
+
+        <tr class="input-row" data-row="grand">
+          <td class="tl" colspan="2">সর্বমোট</td>
+          <td><input type="number" value="0" data-range="1/ka!D108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!F108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!H108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!J108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!L108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!N108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!P108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!R108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!S108" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!T108" readonly></td>
+        </tr>
+
+        <tr class="input-row" data-row="dist">
+          <td class="tl" colspan="2">চলতি মাসে বিতরণ করা হয়েছে (–)</td>
+          <td><input type="number" value="0" data-range="1/ka!D109"></td>
+	  <td><input type="number" value="0" data-range="1/ka!F109"></td>
+          <td><input type="number" value="0" data-range="1/ka!H109"></td>
+          <td><input type="number" value="0" data-range="1/ka!J109"></td>
+	  <td><input type="number" value="0" data-range="1/ka!L109"></td>
+          <td><input type="number" value="0" data-range="1/ka!N109"></td>
+          <td><input type="number" value="0" data-range="1/ka!P109"></td>
+          <td><input type="number" value="0" data-range="1/ka!R109"></td>
+          <td><input type="number" value="0" data-range="1/ka!S109"></td>
+          <td><input type="number" value="0" data-range="1/ka!T109"></td>
+        </tr>
+
+        <tr class="input-row" data-row="bad">
+          <td class="tl" colspan="2">অবশিষ্ট </td>
+          <td><input type="number" value="0" data-range="1/ka!D110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!F110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!H110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!J110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!L110" readonly></td>
+          <td><input type="number" value="0"data-range="1/ka!N110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!P110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!R110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!S110" readonly></td>
+          <td><input type="number" value="0" data-range="1/ka!T110" readonly></td>
+        </tr>
+
+        <tr class="input-row">
+          <td class="tl" colspan="2">
+            চলতি মাসে কখনও মওজুদ শূন্যতা হয়ে থাকলে কারণ (কোড) লিখুন
+          </td>
+          <td><input type="number" value="0" data-range="1/ka!D111"></td>
+	  <td><input type="number" value="0" data-range="1/ka!F111"></td>
+          <td><input type="number" value="0" data-range="1/ka!H111"></td>
+          <td><input type="number" value="0" data-range="1/ka!J111"></td>
+	  <td><input type="number" value="0" data-range="1/ka!L111"></td>
+          <td><input type="number" value="0" data-range="1/ka!N111"></td>
+          <td><input type="number" value="0" data-range="1/ka!P111"></td>
+          <td><input type="number" value="0" data-range="1/ka!R111"></td>
+          <td><input type="number" value="0" data-range="1/ka!S111"></td>
+          <td><input type="number" value="0" data-range="1/ka!T111"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+
+  <!-- চ অংশের নিচে স্থির "জমা দিন" বাটন -->
+<!-- ===== জমা দিন বাটন (পেজের নিচের ডান পাশে) ===== -->
+<div class="submit-section"
+     style="text-align:right; margin:20px 25px 25px 0;">
+  <button id="submitBtn"
+          class="btn-teal"
+          style="background:#009688; color:#fff; font-size:18px;
+                 padding:10px 25px; border:none; border-radius:8px;
+                 cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.2);">
+    জমা দিন
+  </button>
+</div>
+
+<!-- ✅ ডাটা পাঠানো ও ইনপুট রিসেট স্ক্রিপ্ট -->
+<script>
+  /* 🔁 সব ইনপুট 0 করে রিসেট */
+  function resetFormToZeros() {
+    // 1️⃣ সব editable number ইনপুট = 0
+    document.querySelectorAll('input[type="number"]').forEach(inp => {
+      if (inp.readOnly) return;  // হিসাব/লক সেল বাদ
+      inp.value = 0;
+      inp.dispatchEvent(new Event('input',  { bubbles:true }));
+      inp.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+
+    // 2️⃣ মাস ইনপুট রিসেট
+    const monthInput = document.getElementById("monthPicker");
+    const monthBox   = document.querySelector(".month-box");
+    if (monthInput) monthInput.value = "";
+    if (monthBox) {
+      const node = monthBox.firstChild;
+      if (node && node.nodeType === Node.TEXT_NODE) node.textContent = "মাস-";
+      else monthBox.childNodes.forEach(n => {
+        if (n.nodeType === Node.TEXT_NODE) n.textContent = "মাস-";
+      });
+    }
+
+    // 3️⃣ হিসাব স্ক্রিপ্টের জন্য ইভেন্ট ট্রিগার
+    window.dispatchEvent(new Event('recalc'));
+  }
+
+  /* 🚀 ডাটা পাঠানো */
+  async function sendBatch() {
+    const btn = document.getElementById("submitBtn");
+    const prevLabel = btn.textContent;
+    btn.disabled = true;
+    btn.style.opacity = 0.75;
+    btn.textContent = "পাঠানো হচ্ছে...";
+
+    try {
+      const month = document.getElementById("monthPicker")?.value || "";
+      if (!month) {
+        alert("⚠️ অনুগ্রহ করে মাস সিলেক্ট করুন।");
+        btn.disabled = false; btn.style.opacity = 1; btn.textContent = prevLabel;
+        return;
+      }
+
+      const inputs = document.querySelectorAll('input[data-range]');
+      const cells = [];
+      inputs.forEach(inp => {
+        const tag = inp.getAttribute("data-range");
+        if (!tag) return;
+        const [sheetName, a1] = tag.split("!");
+        const value = inp.value || "";
+        cells.push({ sheetName, a1, value });
+      });
+
+      if (!cells.length) {
+        alert("⚠️ কোনো তথ্য পাওয়া যায়নি!");
+        btn.disabled = false; btn.style.opacity = 1; btn.textContent = prevLabel;
+        return;
+      }
+
+      const payload = { month, cells };
+
+      await fetch(window.WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      alert("✅ সফলভাবে ডাটা পাঠানো হয়েছে!");
+      resetFormToZeros();
+
+    } catch (err) {
+      alert("❌ ত্রুটি: " + err.message);
+    }
+
+    btn.disabled = false;
+    btn.style.opacity = 1;
+    btn.textContent = prevLabel;
+  }
+
+  // বাটন ক্লিক হ্যান্ডলার
+  document.getElementById("submitBtn").addEventListener("click", sendBatch);
+</script>
+
+<!-- Month label (bn) -->
+<script>
+  const monthInput = document.getElementById("monthPicker");
+  const monthBox   = document.querySelector(".month-box");
+  if(monthInput && monthBox){
+    monthInput.addEventListener("change", () => {
+      if (monthInput.value) {
+        const [year, month] = monthInput.value.split("-");
+        const date = new Date(year, month - 1);
+        const bnMonth = date.toLocaleString("bn-BD", { month: "long" });
+        monthBox.firstChild.textContent = "মাস - " + bnMonth + ", " + year;
+      } else {
+        monthBox.firstChild.textContent = "মাস-";
+      }
+    });
+  }
+</script>
+
+<!-- টেবিল-১ (auto totals + push to CAR) -->
+<script>
+  (function() {
+    const tbody = document.querySelector('.data-table tbody');
+    if (!tbody) return;
+
+    const rowOld        = tbody.querySelector('tr:nth-child(1)');
+    const rowNew        = tbody.querySelector('tr:nth-child(2)');
+    const rowThisMonth  = tbody.querySelector('tr:nth-child(3)');
+    const rowPrevMonth  = tbody.querySelector('tr:nth-child(4)');
+    const rowUnitTotal  = tbody.querySelector('tr:nth-child(5)');
+    const rowNoMethod   = tbody.querySelector('tr:nth-child(6)');
+    const rowOtherMeth  = tbody.querySelector('tr:nth-child(7)');
+    const rowPPExpired  = tbody.querySelector('tr:nth-child(8)');
+    const rowReferral   = tbody.querySelector('tr:nth-child(9)');
+    const rowAEReferral = tbody.querySelector('tr:nth-child(10)');
+
+    const COLS = 17;
+    const num = (inp)=>{const v=parseFloat(inp?.value);return isNaN(v)?0:v;};
+
+    const NORMAL_IDXS=[0,2,4,6,8,10,12];
+    const PP_IDXS=[1,3,5,7,9,11,13];
+    const TOTAL_NORMAL_IDX=14, TOTAL_PP_IDX=15, GRAND_TOTAL_IDX=16;
+
+    const internalTotalRowsPropagate=[rowOld,rowNew,rowPrevMonth];
+    const internalTotalRowsOnlySelf=[rowNoMethod,rowOtherMeth,rowPPExpired,rowReferral,rowAEReferral];
+
+    function pushUnitGrandTotalToCAR(){
+      try{
+        const methodUser = document.getElementById('methodUser');
+        if(!methodUser || !rowUnitTotal) return;
+        const inputs = rowUnitTotal.querySelectorAll('input[type="number"]');
+        if(inputs.length < COLS) return;
+        const grand = num(inputs[GRAND_TOTAL_IDX]) || 0;
+        methodUser.value = grand;
+        methodUser.dispatchEvent(new Event('input', { bubbles:true }));
+      }catch(e){}
+    }
+
+    function makeRowInternalCalc(tr, propagateTotals=false){
+      if(!tr) return;
+      const inputs = tr.querySelectorAll('input[type="number"]');
+      if(inputs.length < COLS) return;
+      [TOTAL_NORMAL_IDX, TOTAL_PP_IDX, GRAND_TOTAL_IDX].forEach(i=>{
+        inputs[i].readOnly=true; inputs[i].style.background='#f7f7f7';
+      });
+      function recalc(){
+        const normalSum = NORMAL_IDXS.reduce((s,i)=>s+num(inputs[i]),0);
+        const ppSum     = PP_IDXS.reduce((s,i)=>s+num(inputs[i]),0);
+        inputs[TOTAL_NORMAL_IDX].value = normalSum;
+        inputs[TOTAL_PP_IDX].value     = ppSum;
+        inputs[GRAND_TOTAL_IDX].value  = normalSum + ppSum;
+
+        if(propagateTotals){ recalcThisMonth(); recalcUnitTotal(); }
+      }
+      [...NORMAL_IDXS, ...PP_IDXS].forEach(i=>inputs[i]?.addEventListener('input',recalc));
+      recalc();
+    }
+
+    internalTotalRowsPropagate.forEach(tr=>makeRowInternalCalc(tr,true));
+    internalTotalRowsOnlySelf.forEach(tr=>makeRowInternalCalc(tr,false));
+
+    function sumRowsInto(aRow,bRow,targetRow){
+      if(!aRow||!bRow||!targetRow) return;
+      const a=aRow.querySelectorAll('input[type="number"]');
+      const b=bRow.querySelectorAll('input[type="number"]');
+      const t=targetRow.querySelectorAll('input[type="number"]');
+      for(let i=0;i<COLS;i++){
+        t[i].value = (parseFloat(a[i].value)||0) + (parseFloat(b[i].value)||0);
+        t[i].readOnly = true;
+        t[i].style.background = '#f7f7f7';
+      }
+    }
+    function recalcThisMonth(){ sumRowsInto(rowOld,rowNew,rowThisMonth); }
+    function recalcUnitTotal(){
+      sumRowsInto(rowThisMonth,rowPrevMonth,rowUnitTotal);
+      pushUnitGrandTotalToCAR();
+    }
+
+    [rowOld,rowNew,rowPrevMonth].forEach(tr=>{
+      if(!tr) return;
+      tr.querySelectorAll('input[type="number"]').forEach(inp=>{
+        inp.addEventListener('input',()=>{
+          recalcThisMonth();
+          recalcUnitTotal();
+        });
+      });
+    });
+
+    recalcThisMonth();
+    recalcUnitTotal();
+  })();
+</script>
+
+<!-- টেবিল-১: লক সেল -->
+<script>
+  (function(){
+    const tbody=document.querySelector('.data-table tbody');
+    if(!tbody) return;
+    const maleFemaleIdxs=[10,11,12,13];
+    function getRow(n){return tbody.querySelector(`tr:nth-child(${n})`);}
+    function blockCells(rowEl,colIdxs){
+      if(!rowEl) return;
+      const inputs=rowEl.querySelectorAll('input[type="number"]');
+      colIdxs.forEach(idx=>{
+        const inp=inputs[idx]; if(!inp) return;
+        inp.readOnly=true; inp.tabIndex=-1;
+        inp.style.backgroundColor='#e6e6e6'; inp.style.color='#555'; inp.style.pointerEvents='none';
+        const td=inp.closest('td'); if(td) td.classList.add('blocked');
+      });
+    }
+    blockCells(getRow(6),maleFemaleIdxs);
+    blockCells(getRow(7),maleFemaleIdxs);
+    blockCells(getRow(9),[0,1,2,3]);
+    blockCells(getRow(10),[2,3]);
+  })();
+</script>
+
+<!-- CAR হিসাব -->
+<script>
+  (function(){
+    const currentMonth  = document.getElementById('currentMonth');
+    const previousMonth = document.getElementById('previousMonth');
+    const newCouple     = document.getElementById('newCouple'); // শুধু রিক্যালক ট্রিগার
+    const totalCouple   = document.getElementById('totalCouple');
+    const denominator   = document.getElementById('denominator');
+    const methodUser    = document.getElementById('methodUser');
+    const carPercent    = document.getElementById('carPercent');
+
+    function updateTotals(){
+      const cm = Number(currentMonth?.value)  || 0;
+      const pm = Number(previousMonth?.value) || 0;
+      const total = cm + pm; // মূল লজিক
+      totalCouple.value = total;
+      denominator.value = total;
+      updateCAR();
+    }
+    function updateCAR(){
+      const m = Number(methodUser?.value) || 0;
+      const d = Number(denominator?.value) || 0;
+      carPercent.value = d>0 ? ((m/d)*100).toFixed(2) : '';
+    }
+
+    [currentMonth, previousMonth, newCouple].forEach(el => el && el.addEventListener('input', updateTotals));
+    methodUser?.addEventListener('input', updateCAR);
+
+    updateTotals();
+  })();
+</script>
+
+<!-- RH স্কোপড অটো-লজিক (ইনপুট আনব্লক + অটো ক্যাল্ক + বিশেষ কপি-রুল) -->
+<script>
+  (function(){
+    const RH = document.querySelector('.rh');
+    if(!RH) return;
+
+    const norm = s => (s||'').replace(/\s+/g,'').trim();
+    const qa = sel => RH.querySelectorAll(sel);
+    const q  = sel => RH.querySelector(sel);
+
+    function ensureInput(cell, readOnly=false, initValue='0'){
+      if(!cell) return null;
+      let inp = cell.querySelector('input.num-in');
+
+      const raw = (cell.textContent || '').trim();
+      const isDash = raw === '—' || raw === '-' || raw === '–';
+      if(!inp && isDash){
+        cell.classList.add('blocked');
+        cell.textContent = '—';
+        return null;
+      }
+
+      if(inp){
+        cell.classList.remove('blocked');
+        inp.readOnly = !!readOnly;
+        if(readOnly){ inp.setAttribute('aria-readonly','true'); }
+        else{ inp.removeAttribute('aria-readonly'); }
+        return inp;
+      }
+
+      let val = initValue;
+      if(raw !== '' && !isNaN(parseInt(raw,10))) val = String(parseInt(raw,10));
+      cell.innerHTML = '<input class="num-in" type="number" inputmode="numeric" min="0" value="'+val+'">';
+      inp = cell.querySelector('input.num-in');
+      cell.classList.remove('blocked');
+
+      if(readOnly){
+        inp.readOnly = true;
+        inp.setAttribute('aria-readonly','true');
+      }
+      return inp;
+    }
+
+    // হেল্পার: টেক্সট মিলের ক্ষেত্রে একাধিক কিওয়ার্ড একসাথে খোঁজা (রবাস্ট)
+    function findRowByIncludesAll(keywords){
+      const keys = keywords.map(k => norm(k));
+      const rows = Array.from(qa('tbody tr'));
+      return rows.find(r=>{
+        const txt = norm(r.innerText || '');
+        return keys.every(k => txt.includes(k));
+      }) || null;
+    }
+
+    function getSubcatBlockRows(subcatText){
+      const rows = Array.from(qa('tbody tr'));
+      const out = []; let on = false;
+      for (const r of rows){
+        const hasCat = r.querySelector('td.cat');
+        const sc = r.querySelector('td.subcat');
+        if(sc && (sc.textContent||'').trim()===subcatText){ on=true; out.push(r); continue; }
+        if(on){
+          if(hasCat || r.querySelector('td.subcat')) break;
+          out.push(r);
+        }
+      }
+      return out;
+    }
+    function labelText(row){
+      const tds=row.querySelectorAll('td'); const idx=tds.length-3;
+      return idx<0?'':norm(tds[idx].textContent||'');
+    }
+
+    /* ধাপ–১: ইনফো/সেবা সেল প্রস্তুত করা */
+    qa('tbody tr').forEach(row=>{
+      const infoCell = row.querySelector('td:nth-last-child(2)');
+      const svcCell  = row.querySelector('td:last-child');
+      if(infoCell) ensureInput(infoCell, false, '0');
+      if(svcCell)  ensureInput(svcCell,  false, '0');
+    });
+
+    /* ধাপ–২: নির্দিষ্ট ইনফো সেলগুলো readOnly */
+    const makeRO = (cell) => cell && ensureInput(cell, true);
+    const roInfoTargets = [
+      q('td[data-key="tgt-miso-eaten"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="tgt-mom-pnc1"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="tgt-mom-ppfp"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="tgt-nb-wipe1m"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="tgt-nb-chx"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="tgt-nb-s2s"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="tgt-nb-bf1h"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="tgt-nb-pnc1"]')?.parentElement?.querySelector('td:nth-last-child(2)')
+    ];
+    roInfoTargets.forEach(makeRO);
+
+    /* ধাপ–৩: প্রসব সেবা (বাড়ি/হাসপাতাল) চারটি উৎস ইনপুট → যোগফল কপি */
+    const srcInputs = [
+      q('td[data-key="src-trained"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="src-untrained"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="src-normal"]')?.parentElement?.querySelector('td:nth-last-child(2)'),
+      q('td[data-key="src-cs"]')?.parentElement?.querySelector('td:nth-last-child(2)')
+    ].map(c=>ensureInput(c,false)).filter(Boolean);
+
+    const roInfoInputs = roInfoTargets
+      .map(c=>c?ensureInput(c,true):null)
+      .filter(Boolean);
+
+    const toInt=v=>{const n=parseInt(v,10);return isNaN(n)?0:n;};
+    function recalcInfo(){
+      const sum=srcInputs.reduce((a,i)=>a+toInt(i.value),0);
+      roInfoInputs.forEach(inp=>{inp.value=String(sum);});
+    }
+    recalcInfo(); srcInputs.forEach(i=>i && i.addEventListener('input',recalcInfo));
+
+    /* ধাপ–৪: "বাড়িতে প্রসব করানো হয়েছে" (সার্ভিস) -> বহু সার্ভিসে mirror (readonly) */
+    const homeRow = findRowByIncludesAll(['বাড়িতে','প্রসব','করানো','হয়েছে']);
+    const srcSvc  = homeRow ? ensureInput(homeRow.querySelector('td:last-child'), false) : null;
+
+    const svcTargetRows=[
+      findRowByIncludesAll(['প্রসবের','তৃতীয়','ধাপের','সক্রিয়','ব্যবস্থাপনা']),
+      q('td[data-key="tgt-miso-eaten"]')?.parentElement,
+      q('td[data-key="tgt-mom-pnc1"]')?.parentElement,
+      findRowByIncludesAll(['বাড়িতে','ডেলিভার','প্রশিক্ষণ','২দিনের','মধ্যে']), // কী-ওয়ার্ড ভিত্তিক
+      q('td[data-key="tgt-mom-ppfp"]')?.parentElement,
+      q('td[data-key="tgt-nb-wipe1m"]')?.parentElement,
+      q('td[data-key="tgt-nb-chx"]')?.parentElement,
+      q('td[data-key="tgt-nb-s2s"]')?.parentElement,
+      q('td[data-key="tgt-nb-bf1h"]')?.parentElement,
+      q('td[data-key="tgt-nb-pnc1"]')?.parentElement
+    ].filter(Boolean);
+
+    const svcTargetInputs=svcTargetRows.map(r=>ensureInput(r.querySelector('td:last-child'),true)).filter(Boolean);
+    function recalcSvcFromHome(){
+      if(!srcSvc) return;
+      const v=srcSvc.value||'0';
+      svcTargetInputs.forEach(i=>{i.value=v;i.readOnly=true;i.setAttribute('aria-readonly','true');});
+    }
+    recalcSvcFromHome(); if(srcSvc) srcSvc.addEventListener('input',recalcSvcFromHome);
+
+    /* ✅ বিশেষ কপি-রুল (আপনার চাওয়া): 
+       “প্রশিক্ষণ প্রাপ্ত ব্যাক্তি দ্বারা” [তথ্য] → 
+       “বাড়িতে ডেলিভারীর ক্ষেত্রে প্রশিক্ষণ প্রাপ্ত ব্যাক্তি দ্বারা ২ দিনের মধ্যে প্রসবোত্তর সেবা গ্রহণকারীর” [তথ্য]
+       — দুটোই info কলাম, readOnly: গন্তব্য readOnly থাকবে
+    */
+    (function(){
+      const srcTrainedRow = q('td[data-key="src-trained"]')?.parentElement;
+      const srcTrainedInfo = srcTrainedRow ? ensureInput(srcTrainedRow.querySelector('td:nth-last-child(2)'), false) : null;
+
+      // গন্তব্য রোকে শক্তভাবে খুঁজতে একাধিক কী-ওয়ার্ড ব্যবহার:
+      const dstRow = findRowByIncludesAll([
+        'বাড়িতে','ডেলিভারীর','ক্ষেত্রে','প্রশিক্ষণ','প্রাপ্ত','ব্যাক্তি','২দিনের','মধ্যে','প্রসবোত্তর','সেবা','গ্রহণকারীর'
+      ]) || findRowByIncludesAll([
+        'বাড়িতে','ডেলিভারি','ক্ষেত্রে','প্রশিক্ষণ','প্রাপ্ত','২দিনের','মধ্যে','প্রসবোত্তর'
+      ]);
+
+      const dstInfo = dstRow ? ensureInput(dstRow.querySelector('td:nth-last-child(2)'), true) : null;
+
+      function syncTrainedToPNC(){
+        if(!srcTrainedInfo || !dstInfo) return;
+        dstInfo.value = srcTrainedInfo.value || '0';
+      }
+
+      syncTrainedToPNC();
+      srcTrainedInfo && srcTrainedInfo.addEventListener('input', syncTrainedToPNC);
+    })();
+
+    /* ধাপ–৫: মা ↔ নবজাতক PNC 2–4 mirror (nb readonly) */
+    const momRows=getSubcatBlockRows('মা');
+    const nbRows=getSubcatBlockRows('নবজাতক');
+    [{mom:'পরিদর্শন-২',nb:'পরিদর্শন-২'},{mom:'পরিদর্শন-৩',nb:'পরিদর্শন-৩'},{mom:'পরিদর্শন-৪',nb:'পরিদর্শন-৪'}]
+    .forEach(p=>{
+      const mr=momRows.find(r=>labelText(r)===norm(p.mom));
+      const nr=nbRows.find(r=>labelText(r)===norm(p.nb));
+      if(!mr||!nr) return;
+      const mi=ensureInput(mr.querySelector('td:nth-last-child(2)'),false);
+      const ni=ensureInput(nr.querySelector('td:nth-last-child(2)'),true);
+      const ms=ensureInput(mr.querySelector('td:last-child'),false);
+      const ns=ensureInput(nr.querySelector('td:last-child'),true);
+      const si=()=>{ni.value=mi.value||'0';}; si(); mi.addEventListener('input',si);
+      const ss=()=>{ns.value=ms.value||'0';}; ss(); ms.addEventListener('input',ss);
+    });
+
+    /* ধাপ–৬: চলতি মাসের গর্ভবতী — (পুরাতন+নতুন)=মোট; ইউনিট=মোট+পূর্ববর্তী−গর্ভপাত */
+    (function(){
+      const catCell = Array.from(qa('td.cat'))
+        .find(td => (td.textContent||'').replace(/\s+/g,'').includes('চলতিমাসেগর্ভবতীরসংখ্যা'));
+      if (!catCell) return;
+      const rowOld = catCell.parentElement;
+      const rowNew = rowOld.nextElementSibling;
+      const rowTot = rowNew.nextElementSibling;
+      const rowPrev= rowTot.nextElementSibling;
+      const rowMisc= rowPrev.nextElementSibling;
+      const rowUnit= rowMisc.nextElementSibling;
+
+      const oldInfo = ensureInput(rowOld.querySelector('td:nth-last-child(2)'), false);
+      const newInfo = ensureInput(rowNew.querySelector('td:nth-last-child(2)'), false);
+      const totInfo = ensureInput(rowTot.querySelector('td:nth-last-child(2)'), true);
+      const prevInfo= ensureInput(rowPrev.querySelector('td:nth-last-child(2)'), false);
+      const miscInfo= ensureInput(rowMisc.querySelector('td:nth-last-child(2)'), false);
+      const unitInfo= ensureInput(rowUnit.querySelector('td:nth-last-child(2)'), true);
+
+      const toInt=v=>{const n=parseInt(v,10);return isNaN(n)?0:n;};
+
+      function recalcMonthly(){
+        const sum = toInt(oldInfo.value) + toInt(newInfo.value);
+        totInfo.value = String(sum);
+        recalcUnit();
+      }
+      function recalcUnit(){
+        const monthly = toInt(totInfo.value);
+        const prev    = toInt(prevInfo.value);
+        const misc    = toInt(miscInfo.value);
+        unitInfo.value = String(Math.max(0, monthly + prev - misc));
+      }
+
+      recalcMonthly();
+      [oldInfo,newInfo].forEach(i=>i && i.addEventListener('input', recalcMonthly));
+      [prevInfo,miscInfo].forEach(i=>i && i.addEventListener('input', recalcUnit));
+    })();
+  })();
+</script>
+
+<!-- ঘ) অটো ক্যালকুলেশন (পৃষ্ঠা-২) -->
+<script>
+  (function(){
+    const num = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; };
+
+    const i0_7 = document.getElementById('age_0_7');
+    const i8_28 = document.getElementById('age_8_28');
+    const i29_1 = document.getElementById('age_29_1y');
+    const iAgeTotal = document.getElementById('age_total');
+
+    const iChild15 = document.getElementById('child_1_5');
+    const iMaternal = document.getElementById('maternal');
+    const iOther = document.getElementById('other');
+    const iGrand = document.getElementById('grand_total');
+
+    if(i0_7 && i8_28 && i29_1 && iAgeTotal){
+      function calcAgeTotal(){
+        iAgeTotal.value = num(i0_7.value) + num(i8_28.value) + num(i29_1.value);
+        calcGrand();
+      }
+      function calcGrand(){
+        if(!iGrand) return;
+        iGrand.value = num(iAgeTotal.value) + num(iChild15?.value) + num(iMaternal?.value) + num(iOther?.value);
+      }
+
+      [i0_7, i8_28, i29_1].forEach(el => el.addEventListener('input', calcAgeTotal));
+      [iChild15, iMaternal, iOther].forEach(el => el && el.addEventListener('input', calcGrand));
+
+      [iAgeTotal, iGrand].forEach(el => {
+        if(!el) return;
+        el.addEventListener('keydown', e => e.preventDefault());
+        el.addEventListener('paste', e => e.preventDefault());
+      });
+
+      calcAgeTotal();
+    }
+  })();
+</script>
+
+<!-- চ) ইনভেন্টরি অটো ক্যালকুলেশন (পৃষ্ঠা-২) -->
+<script>
+  (function(){
+    const table = document.getElementById('invTable');
+    if(!table) return;
+    const byRow = (name) => table.querySelector('tr[data-row="'+name+'"]');
+    const rows = {
+      prev: byRow('prev'),
+      recv: byRow('recv'),
+      current: byRow('current'),
+      adj_plus: byRow('adj_plus'),
+      adj_minus: byRow('adj_minus'),
+      grand: byRow('grand'),
+      dist: byRow('dist'),
+      bad: byRow('bad')
+    };
+
+    const inputsIn = (row) => row ? Array.from(row.querySelectorAll('td input[type="number"]')) : [];
+    const prevIn   = inputsIn(rows.prev);
+    const recvIn   = inputsIn(rows.recv);
+    const currOut  = inputsIn(rows.current);
+    const adjPlus  = inputsIn(rows.adj_plus);
+    const adjMinus = inputsIn(rows.adj_minus);
+    const grandOut = inputsIn(rows.grand);
+    const distIn   = inputsIn(rows.dist);
+    const badOut   = inputsIn(rows.bad);
+
+    const COLS = currOut.length || 0;
+    const toNum = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+
+    function calcCurrent(){ for(let i=0;i<COLS;i++){ currOut[i].value = toNum(prevIn[i].value) + toNum(recvIn[i].value); } }
+    function calcGrand(){ for(let i=0;i<COLS;i++){ grandOut[i].value = toNum(currOut[i].value) + toNum(adjPlus[i].value) - toNum(adjMinus[i].value); } }
+    function calcBad(){ for(let i=0;i<COLS;i++){ badOut[i].value = toNum(grandOut[i].value) - toNum(distIn[i].value); } }
+    function recalcAll(){ calcCurrent(); calcGrand(); calcBad(); }
+
+    [...prevIn, ...recvIn, ...(adjPlus||[]), ...(adjMinus||[]), ...distIn].forEach(inp=>{
+      inp.addEventListener('input', recalcAll);
+    });
+
+    recalcAll();
+  })();
+</script>
+
+<!-- ✅ RH(খ) → Births(ঘ) অটো কপি (ইভেন্ট ঠিকভাবে ধরার ফিক্স সহ) -->
+<script>
+(function(){
+  // RH (প্রসব সেবা) — মিসোপ্রোস্টোল রো
+  const misoRow  = document.querySelector('.rh td[data-key="tgt-miso-eaten"]')?.parentElement;
+  const srcInfoRO = misoRow?.querySelector('td:nth-last-child(2) input.num-in'); // readonly sum
+  const srcSvcRO  = misoRow?.querySelector('td:last-child input.num-in');        // readonly mirror
+
+  // ✍️ ব্যবহারকারী যেখানে টাইপ করেন (৪টা উৎস info ঘর)
+  const trainedInfo   = document.querySelector('.rh td[data-key="src-trained"]')?.parentElement?.querySelector('td:nth-last-child(2) input.num-in');
+  const untrainedInfo = document.querySelector('.rh td[data-key="src-untrained"]')?.parentElement?.querySelector('td:nth-last-child(2) input.num-in');
+  const normalInfo    = document.querySelector('.rh td[data-key="src-normal"]')?.parentElement?.querySelector('td:nth-last-child(2) input.num-in');
+  const csInfo        = document.querySelector('.rh td[data-key="src-cs"]')?.parentElement?.querySelector('td:nth-last-child(2) input.num-in');
+
+  // “বাড়িতে প্রসব করানো হয়েছে” সার্ভিস ইনপুট (এটার উপর ভিত্তি করে মিসো সার্ভিস mirror হয়)
+  const homeSvcInput = (()=>{
+    const row = Array.from(document.querySelectorAll('.rh tbody tr'))
+      .find(r => (r.innerText||'').replace(/\s+/g,'').includes('বাড়িতেপ্রসবকরানোহয়েছে'));
+    return row ? row.querySelector('td:last-child input.num-in') : null;
+  })();
+
+  // গন্তব্য: ঘ) জন্ম–মৃত্যু → "মোট জীবিত জন্মের সংখ্যা"
+  const dstInfo = document.querySelector('input[type="number"][data-range="1/ka!R68"]');
+  const dstSvc  = document.querySelector('input[type="number"][data-range="1/ka!S68"]');
+
+  const toInt = v => { const n = parseInt(v,10); return isNaN(n)?0:n; };
+
+  function computeMisoInfo(){
+    // readonly সেলে ভ্যালু থাকলে সেটাই নেবো, না থাকলে ৪টা উৎসের যোগফল হিসাব করবো
+    if (srcInfoRO && srcInfoRO.value !== '') return toInt(srcInfoRO.value);
+    return toInt(trainedInfo?.value) + toInt(untrainedInfo?.value) + toInt(normalInfo?.value) + toInt(csInfo?.value);
+  }
+  function currentMisoSvc(){
+    // readonly সেলে ভ্যালু থাকলে সেটাই নেবো, নইলে homeSvc থেকে
+    if (srcSvcRO && srcSvcRO.value !== '') return srcSvcRO.value;
+    return homeSvcInput?.value || '0';
+  }
+
+  function syncMisoToBirths(){
+    if (dstInfo){
+      dstInfo.value = String(computeMisoInfo());
+      dstInfo.dispatchEvent(new Event('input', { bubbles:true }));
+    }
+    if (dstSvc){
+      dstSvc.value = String(currentMisoSvc());
+      dstSvc.dispatchEvent(new Event('input', { bubbles:true }));
+    }
+  }
+
+  // প্রথমবার চালু
+  syncMisoToBirths();
+
+  // ✍️ যেসব ইনপুটে আপনি টাইপ করেন—সেগুলোতে লিসেনার
+  [trainedInfo, untrainedInfo, normalInfo, csInfo, homeSvcInput].forEach(el=>{
+    el && el.addEventListener('input', syncMisoToBirths);
+  });
+
+  // readonly সেলগুলো কোনো কারণে এডিটেবল হলে/ভ্যালু পাল্টালে
+  srcInfoRO && srcInfoRO.addEventListener('input', syncMisoToBirths);
+  srcSvcRO  && srcSvcRO .addEventListener('input', syncMisoToBirths);
+
+  // আপনার resetFormToZeros() শেষে যে 'recalc' ইভেন্ট ফায়ার হয়
+  window.addEventListener('recalc', syncMisoToBirths);
+})();
+</script>
+
+<!-- ✅ মাস সিলেক্ট না করলে "জমা দিন" বাটন disabled থাকবে -->
+<script>
+  (function() {
+    const monthInput = document.getElementById('monthPicker');
+    const submitBtn = document.querySelector('.fixed-submit-wrap .btn-teal');
+    
+    if (!monthInput || !submitBtn) return;
+    
+    function syncSubmitState() {
+      const hasMonth = !!monthInput.value;
+      submitBtn.disabled = !hasMonth;
+      // ভিজ্যুয়াল ইঙ্গিত (CSS না ছুঁয়ে JS দিয়েই)
+      submitBtn.style.opacity = hasMonth ? 1 : 0.6;
+      submitBtn.style.cursor = hasMonth ? 'pointer' : 'not-allowed';
+    }
+    
+    // শুরুতে অবস্থা ঠিক করা
+    syncSubmitState();
+    
+    // মাস বদলালে টগল হবে
+    monthInput.addEventListener('change', syncSubmitState);
+    monthInput.addEventListener('input', syncSubmitState);
+    
+    // আপনার resetFormToZeros() শেষে 'recalc' ইভেন্ট ফায়ার হয়—তখনও রিসেট দিন
+    window.addEventListener('recalc', syncSubmitState);
+  })();
+</script>
+
+<!-- ✅ মাস না থাকলে বাটন disabled + ক্লিকে পপআপ -->
+<script>
+(function(){
+  const monthInput = document.getElementById('monthPicker');
+  const submitBtn  = document.querySelector('.fixed-submit-wrap .btn-teal');
+  const wrap       = document.querySelector('.fixed-submit-wrap');
+  if (!monthInput || !submitBtn || !wrap) return;
+
+  // বাটনের উপর ক্লিক ধরার জন্য গার্ড ওভারলে
+  const guard = document.createElement('div');
+  guard.setAttribute('aria-hidden','true');
+  Object.assign(guard.style, {
+    position:'absolute', zIndex:'5',
+    borderRadius:getComputedStyle(submitBtn).borderRadius,
+    display:'none'  // শুরুতে লুকানো
+  });
+  // ওভারলে-তে ক্লিক = পপআপ
+  guard.addEventListener('click', () => {
+    alert('⚠️ অনুগ্রহ করে মাস সিলেক্ট করুন।');
+  });
+  // র‍্যাপারকে relative করা (পজিশনিং সহজে)
+  if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+  wrap.appendChild(guard);
+
+  function placeGuard() {
+    const r = submitBtn.getBoundingClientRect();
+    const rw = wrap.getBoundingClientRect();
+    const top  = r.top  - rw.top  + wrap.scrollTop;
+    const left = r.left - rw.left + wrap.scrollLeft;
+    Object.assign(guard.style, {
+      top:  top + 'px',
+      left: left + 'px',
+      width:  r.width + 'px',
+      height: r.height + 'px'
+    });
+  }
+
+  function syncSubmitState(){
+    const hasMonth = !!monthInput.value;
+    submitBtn.disabled = !hasMonth;
+    submitBtn.style.opacity = hasMonth ? 1 : 0.6;
+    submitBtn.style.cursor  = hasMonth ? 'pointer' : 'not-allowed';
+
+    // guard overlay টগল
+    if (!hasMonth) {
+      placeGuard();
+      guard.style.display = 'block';
+    } else {
+      guard.style.display = 'none';
+    }
+  }
+
+  // শুরুতে, এবং পরিবর্তনে
+  syncSubmitState();
+  monthInput.addEventListener('change', syncSubmitState);
+  monthInput.addEventListener('input',  syncSubmitState);
+  window.addEventListener('resize', () => { if (guard.style.display==='block') placeGuard(); });
+  window.addEventListener('scroll', () => { if (guard.style.display==='block') placeGuard(); }, true);
+  window.addEventListener('recalc', syncSubmitState);
+
+  // 🔒 অতিরিক্ত সেফটি: sendBatch কল হলেও মাস না থাকলে সাবমিশন থামানো
+  const _sendBatch = window.sendBatch;
+  window.sendBatch = function(){
+    if (!monthInput.value){
+      alert('⚠️ অনুগ্রহ করে মাস সিলেক্ট করুন।');
+      return;
+    }
+    return _sendBatch && _sendBatch();
+  };
+})();
+</script>
